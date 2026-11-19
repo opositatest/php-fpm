@@ -1,5 +1,8 @@
 Changelog php-fpm version 8.x
 
+- v4.16
+  - Update PHP to 8.4.28 (security release)
+
 - v4.15
   - Update newrelic php agent to 12.12.0.41
 
