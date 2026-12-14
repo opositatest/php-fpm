@@ -1,5 +1,10 @@
 Changelog php-fpm version 8.x
 
+- v4.17
+  - Verify Composer, AWS CLI and New Relic downloads before installing them
+  - Install AWS CLI for the image architecture without leaving the installer in the image
+  - Update newrelic php agent to 12.14.0.44
+
 - v4.16
   - Update PHP to 8.4.28 (security release)
 
