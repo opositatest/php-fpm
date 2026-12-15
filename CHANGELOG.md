@@ -1,5 +1,9 @@
 Changelog php-fpm version 8.x
 
+- v4.18
+  - Split the image into `runtime` (`v4.18`) and `build` (`v4.18-build`) targets
+  - `runtime` no longer includes Composer, Xdebug, git, ssh, mariadb-client, gnupg, unzip, AWS CLI or the `-dev` headers; `build` keeps them
+
 - v4.17
   - Verify Composer, AWS CLI and New Relic downloads before installing them
   - Install AWS CLI for the image architecture without leaving the installer in the image
