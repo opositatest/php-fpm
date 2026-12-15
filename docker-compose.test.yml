@@ -1,7 +1,9 @@
 services:
   php:
     image: php-fpm
-    build: .
+    build:
+      context: .
+      target: runtime
     volumes:
       - ./test/index.php:/var/www/html/public/index.php
       - php_unix_socket:/run/php/

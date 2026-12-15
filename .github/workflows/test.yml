@@ -1,7 +1,7 @@
 name: Test
 on:
   pull_request:
-    branches: ["main", "7.4"]
+    branches: ["main", "8.4", "7.4"]
   workflow_dispatch:
   workflow_call: 
     
@@ -20,3 +20,15 @@ jobs:
       run: docker compose -f docker-compose.test.yml build
     - name: Run test
       run: docker compose -f docker-compose.test.yml up --abort-on-container-exit
+
+    - name: Runtime image has no build or admin tools
+      run: |
+        ! docker run --rm --entrypoint sh php-fpm -c 'command -v git || command -v ssh || command -v mysql || command -v composer || command -v aws || command -v gpg || command -v unzip'
+        ! docker run --rm --entrypoint php php-fpm -m | grep -q xdebug
+
+    - name: Build image
+      run: docker build --target build -t php-fpm-build .
+    - name: Build image has Composer and Xdebug
+      run: |
+        docker run --rm --entrypoint composer php-fpm-build --version
+        docker run --rm --entrypoint php php-fpm-build -m | grep -q xdebug

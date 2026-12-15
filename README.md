@@ -5,8 +5,10 @@ Opositatest php-fpm
 
 Install
 ---
-Build image:
-> docker built . -t [REPOSITORY:TAG]
+Build image (two targets: `runtime`, for running the app, and `build`, which adds Composer, Xdebug, git, ssh, mariadb-client and AWS CLI):
+> docker build --target runtime . -t [REPOSITORY:TAG]
+
+> docker build --target build . -t [REPOSITORY:TAG]-build
 
 Run image:
 > docker run --rm -e APP_ENV=dev -v php_unix_socket:/run/php/ --name [NAME_CONTAINER] [REPOSITORY:TAG] 

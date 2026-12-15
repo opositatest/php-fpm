@@ -42,8 +42,10 @@ jobs:
       - name: Build, tag and push image to Docker Hub
         id: build
         run: |
-          docker build -t ${DOCKERHUB_REPOSITORY}:${version}-${{ matrix.arch }} .
+          docker build --target runtime -t ${DOCKERHUB_REPOSITORY}:${version}-${{ matrix.arch }} .
+          docker build --target build -t ${DOCKERHUB_REPOSITORY}:${version}-build-${{ matrix.arch }} .
           docker push ${DOCKERHUB_REPOSITORY}:${version}-${{ matrix.arch }}
+          docker push ${DOCKERHUB_REPOSITORY}:${version}-build-${{ matrix.arch }}
 
   merge:
     runs-on: ubuntu-latest
@@ -71,3 +73,6 @@ jobs:
         docker buildx imagetools create -t ${DOCKERHUB_REPOSITORY}:${version} \
           ${DOCKERHUB_REPOSITORY}:${version}-amd64 \
           ${DOCKERHUB_REPOSITORY}:${version}-arm64
+        docker buildx imagetools create -t ${DOCKERHUB_REPOSITORY}:${version}-build \
+          ${DOCKERHUB_REPOSITORY}:${version}-build-amd64 \
+          ${DOCKERHUB_REPOSITORY}:${version}-build-arm64
