@@ -36,7 +36,7 @@ RUN pecl install ${XDEBUG} && docker-php-ext-enable xdebug
 
 FROM php:8.4-fpm-trixie AS newrelic-download
 
-ARG NEWRELIC=12.14.0.44
+ARG NEWRELIC=12.15.0.45
 ARG NEWRELIC_KEY_FINGERPRINT=7F952A2DFAC77DB3AE9F8449B0B877AD4CF4D051
 
 RUN apt-get update && apt-get install --no-install-recommends -y gnupg
