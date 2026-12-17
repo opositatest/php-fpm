@@ -1,5 +1,9 @@
 Changelog php-fpm version 8.x
 
+- v4.19
+  - Update PHP to 8.4.29 (security release)
+  - Update newrelic php agent to 12.15.0.45
+
 - v4.18
   - Split the image into `runtime` (`v4.18`) and `build` (`v4.18-build`) targets
   - `runtime` no longer includes Composer, Xdebug, git, ssh, mariadb-client, gnupg, unzip, AWS CLI or the `-dev` headers; `build` keeps them
